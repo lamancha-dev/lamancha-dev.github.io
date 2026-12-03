@@ -39,9 +39,9 @@ footer a{color:var(--verde)}
 
   <div class="passo"><div class="n">1</div><div style="flex:1">
     <h2>Descarregue a PAUTA</h2>
-    <a class="big" id="botao" href="/pauta/PAUTA.exe">Descarregar a PAUTA</a>
+    <a class="big" id="botao" href="/pauta/PAUTA-Windows-pen.zip">Descarregar a PAUTA</a>
     <div class="outros" id="outros"></div>
-    <div class="aviso" id="avisoWin"><b>Apareceu um aviso azul «O Windows protegeu o seu PC»?</b> É normal em programas novos. Carregue em <b>«Mais informações»</b> e depois em <b>«Executar mesmo assim»</b>.</div>
+    <div class="aviso" id="avisoWin"><b>Descarregou um ficheiro .zip.</b> Abra-o e descompacte-o (botão direito → «Extrair tudo»). Lá dentro encontra o programa <code>PAUTA.exe</code> e uma pasta chamada <code>recursos</code> — mantenha os dois sempre juntos, na mesma pasta. Depois abra o <code>PAUTA.exe</code>. Se aparecer um aviso azul «O Windows protegeu o seu PC», é normal em programas novos: carregue em <b>«Mais informações»</b> e depois em <b>«Executar mesmo assim»</b>.</div>
     <div class="aviso" id="avisoMac" hidden><b>No Mac:</b> abra o ficheiro descarregado para o descompactar. Na primeira vez, clique na PAUTA com o <b>botão direito</b> e escolha <b>«Abrir»</b>.</div>
   </div></div>
 
@@ -61,7 +61,7 @@ footer a{color:var(--verde)}
 (function(){
   var ua=navigator.userAgent||'', mac=/Macintosh|Mac OS X/.test(ua)&&!/iPhone|iPad/.test(ua), mobil=/Android|iPhone|iPad|Mobile/.test(ua);
   var b=document.getElementById('botao'), o=document.getElementById('outros');
-  var win='<a href="/pauta/PAUTA.exe">Windows</a>', mc='<a href="/pauta/PAUTA-Mac.zip">Mac</a>', web='<a href="/pauta/">usar no navegador, sem instalar</a>';
+  var win='<a href="/pauta/PAUTA-Windows-pen.zip">Windows</a>', mc='<a href="/pauta/PAUTA-Mac.zip">Mac</a>', web='<a href="/pauta/">usar no navegador, sem instalar</a>';
   if(mac){b.href='/pauta/PAUTA-Mac.zip';b.textContent='Descarregar a PAUTA para Mac';o.innerHTML='Outras opções: '+win+' · '+web;
     document.getElementById('avisoWin').hidden=true;document.getElementById('avisoMac').hidden=false;}
   else if(mobil){b.href='/pauta/';b.textContent='Abrir a PAUTA';o.innerHTML='No computador pode descarregar para '+win+' ou '+mc+'.';
