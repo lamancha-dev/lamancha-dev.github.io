@@ -16,10 +16,20 @@ a{color:#0B4D3E}a:hover{color:#0F5F4C}
 .papel{background-image:repeating-linear-gradient(#F6F1E4,#F6F1E4 35px,#E8DEC4 36px);background-position:0 6px}
 .carimbo{display:inline-flex;align-items:center;gap:8px;border:2px solid currentColor;border-radius:8px;padding:7px 14px;transform:rotate(-2deg);font-weight:700;letter-spacing:.01em}
 .marca{position:relative;display:inline-block}
-.ledger{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #0B4D3E;border-left:2px solid #0B4D3E}
-.ledger>div{border-right:2px solid #0B4D3E;border-bottom:2px solid #0B4D3E;padding:26px 28px;display:flex;gap:18px;align-items:flex-start;background:#FFFDF6}
-.ledger .num{font-family:Lora,Georgia,serif;font-size:22px;font-weight:700;color:#B5551E;flex:none;width:30px}
-@media (max-width:760px){.ledger{grid-template-columns:1fr}}
+.slide{position:relative;border:2px solid #0B4D3E;background:#FFFDF6}
+.slide-track{display:flex;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.slide-item{flex:0 0 100%;min-width:0;padding:44px 52px;box-sizing:border-box;display:flex;gap:20px;align-items:flex-start}
+.slide-item .num{font-family:Lora,Georgia,serif;font-size:30px;font-weight:700;color:#B5551E;flex:none}
+.slide-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-top:2px solid #0B4D3E;background:#F0E9D6}
+.slide-arrow{background:#FFFDF6;border:2px solid #0B4D3E;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:17px;color:#0B4D3E;display:flex;align-items:center;justify-content:center;flex:none}
+.slide-arrow:hover{background:#0B4D3E;color:#FFFDF6}
+.slide-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.slide-dot{width:9px;height:9px;border-radius:50%;background:#DCD2B4;border:none;cursor:pointer;padding:0}
+.slide-dot.ativo{background:#B5551E}
+.slide-nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slide-nums button{width:30px;height:30px;border-radius:50%;border:1.5px solid #0B4D3E;background:#FFFDF6;color:#0B4D3E;font-family:Lora,Georgia,serif;font-weight:700;font-size:13px;cursor:pointer}
+.slide-nums button.ativo{background:#B5551E;border-color:#B5551E;color:#FFFDF6}
+@media (max-width:680px){.slide-item{padding:34px 24px}}
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
 <style>
@@ -84,11 +94,23 @@ a{color:#0B4D3E}a:hover{color:#0F5F4C}
 <h2 style="margin: 0; font-family: Lora, Georgia, serif; font-size: 34px; line-height: 1.2; font-weight: 700; flex: 1 1 260px">Conhece isto, no fim do período?</h2>
 <p style="margin: 0; font-family: Lora, Georgia, serif; font-size: 20px; font-weight: 700; color: #0B4D3E; flex: none">A PAUTA trata disso ↓</p>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #0B4D3E">
-<div class="rv" style="padding: 28px; border-right: 1px solid #0B4D3E; border-bottom: 1px solid #0B4D3E"><span aria-hidden="true" style="font-family: Lora, Georgia, serif; color: #B42318; font-size: 22px; font-weight: 700">✗</span><p style="margin: 10px 0 0; font-size: 18px"><strong>Folhas de cálculo que se estragam</strong> — uma fórmula apagada sem querer e as médias deixam de bater certo.</p></div>
-<div class="rv" style="padding: 28px; border-bottom: 1px solid #0B4D3E"><span aria-hidden="true" style="font-family: Lora, Georgia, serif; color: #B42318; font-size: 22px; font-weight: 700">✗</span><p style="margin: 10px 0 0; font-size: 18px"><strong>Contas à mão para cada domínio</strong> — pesos, médias, níveis… e a dúvida: será que me enganei?</p></div>
-<div class="rv" style="padding: 28px; border-right: 1px solid #0B4D3E"><span aria-hidden="true" style="font-family: Lora, Georgia, serif; color: #B42318; font-size: 22px; font-weight: 700">✗</span><p style="margin: 10px 0 0; font-size: 18px"><strong>Notas no Inovar na linha errada</strong> — saltar um aluno ao passar as notas, e só reparar na reunião.</p></div>
-<div class="rv" style="padding: 28px"><span aria-hidden="true" style="font-family: Lora, Georgia, serif; color: #B42318; font-size: 22px; font-weight: 700">✗</span><p style="margin: 10px 0 0; font-size: 18px"><strong>Sínteses à meia-noite</strong> — 28 alunos, as mesmas frases escritas 28 vezes, e o conselho é amanhã.</p></div>
+<div class="slide">
+<div class="slide-track" id="track-problemas" data-atual="0">
+<div class="slide-item"><span class="num" aria-hidden="true">✗</span><p style="margin: 0; font-size: 19px"><strong>Folhas de cálculo que se estragam</strong> — uma fórmula apagada sem querer e as médias deixam de bater certo.</p></div>
+<div class="slide-item"><span class="num" aria-hidden="true">✗</span><p style="margin: 0; font-size: 19px"><strong>Contas à mão para cada domínio</strong> — pesos, médias, níveis… e a dúvida: será que me enganei?</p></div>
+<div class="slide-item"><span class="num" aria-hidden="true">✗</span><p style="margin: 0; font-size: 19px"><strong>Notas no Inovar na linha errada</strong> — saltar um aluno ao passar as notas, e só reparar na reunião.</p></div>
+<div class="slide-item"><span class="num" aria-hidden="true">✗</span><p style="margin: 0; font-size: 19px"><strong>Sínteses à meia-noite</strong> — 28 alunos, as mesmas frases escritas 28 vezes, e o conselho é amanhã.</p></div>
+</div>
+<div class="slide-nav">
+<button type="button" class="slide-arrow" onclick="slideMover('problemas',-1)" aria-label="Anterior">←</button>
+<div class="slide-dots" id="dots-problemas">
+<button type="button" class="slide-dot ativo" onclick="slideIr('problemas',0)" aria-label="Problema 1"></button>
+<button type="button" class="slide-dot" onclick="slideIr('problemas',1)" aria-label="Problema 2"></button>
+<button type="button" class="slide-dot" onclick="slideIr('problemas',2)" aria-label="Problema 3"></button>
+<button type="button" class="slide-dot" onclick="slideIr('problemas',3)" aria-label="Problema 4"></button>
+</div>
+<button type="button" class="slide-arrow" onclick="slideMover('problemas',1)" aria-label="Seguinte">→</button>
+</div>
 </div>
 </div>
 </section>
@@ -127,15 +149,31 @@ a{color:#0B4D3E}a:hover{color:#0F5F4C}
 </div>
 </div>
 
-<div class="ledger">
-<div class="rv"><span class="num">01</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">Momentos de avaliação</h3><p style="margin: 0; color: #2F6F5E">Cada teste, trabalho ou oral é um "momento" dentro do período. Num teste, escreve a pontuação de cada pergunta (por exemplo, 8/10); a PAUTA soma-as por domínio — Leitura, Escrita, Oralidade, Gramática, Educação Literária, Atitudes, ou os domínios que definir — e mostra logo a percentagem de cada um. No topo da lista, vê quantos dos alunos da turma já têm aquele momento corrigido e a média da turma até ao momento.</p></div></div>
-<div class="rv"><span class="num">02</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">Domínios e pesos</h3><p style="margin: 0; color: #2F6F5E">Escreve o peso de cada domínio (por exemplo, Escrita 22,5%, Leitura 18%) uma vez, e a PAUTA aplica-o a todos os momentos do período para chegar à proposta final. Prefere não escrever nada? Importa a grelha de critérios da escola em Excel, Word ou PDF: a PAUTA lê os domínios e as percentagens sozinha. Se faltar a nota de um aluno num domínio, a célula fica assinalada e a proposta é recalculada só com os domínios que já tem.</p></div></div>
-<div class="rv"><span class="num">03</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">3.º ciclo, secundário e profissional</h3><p style="margin: 0; color: #2F6F5E">Escolhe o nível de ensino ao criar a turma. No 3.º ciclo, cada domínio é cotado de 0 a 100 e a proposta final sai em nível, de 1 a 5; no secundário, de 0 a 20; no ensino profissional, por módulo ou UFCD. Pode organizar o ano em períodos ou em semestres, e ligar a avaliação contínua se a sua escola a seguir.</p></div></div>
-<div class="rv"><span class="num">04</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">Escrita com critérios de exame</h3><p style="margin: 0; color: #2F6F5E">Ao corrigir uma composição, escolhe o modelo — Exame Nacional 639 ou Prova Final 91 — e a PAUTA aplica os descontos previstos por conta própria: por palavras a mais ou a menos do que o pedido, e por erro de ortografia a partir do limite de cada modelo. Não há descontos para calcular à parte numa folha.</p></div></div>
-<div class="rv"><span class="num">05</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">A decisão é sua</h3><p style="margin: 0; color: #2F6F5E">A proposta da PAUTA aparece sempre ao lado de três campos que só o professor preenche: a autoavaliação que o aluno entregou, as suas observações, e a classificação final. Esta pode repetir a proposta ou afastar-se dela — por exemplo, para pesar a evolução do aluno no período — e fica registada como sua, não como cálculo automático.</p></div></div>
-<div class="rv"><span class="num">06</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">Imprimir e Excel</h3><p style="margin: 0; color: #2F6F5E">A pauta do período sai em A4, com os nomes por ordem de número, a nota de cada domínio e a classificação final, pronta para levar ao conselho de turma — ou em Excel, para quem preferir conferir aí. Um teste já criado copia-se para outra turma com um clique, com as mesmas perguntas e domínios, sem recomeçar do zero.</p></div></div>
-<div class="rv"><span class="num">07</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">Notas prontas a passar</h3><p style="margin: 0; color: #2F6F5E">O Inovar não aceita importar ficheiros, por isso as notas continuam a lançar-se à mão, uma a uma. A PAUTA mostra a lista pela mesma ordem de número de aluno do Inovar, com uma marca de "já passei" em cada linha, para saber exatamente onde ficou se for interrompido a meio.</p></div></div>
-<div class="rv"><span class="num">08</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">Sem Internet, sem instalar</h3><p style="margin: 0; color: #2F6F5E">A PAUTA corre no navegador a partir de uma pen ou do computador, sem ligação à Internet e sem processo de instalação. Os dados de cada turma ficam guardados ali, protegidos por uma palavra-passe escolhida por si; uma cópia de segurança pode ser levada para continuar noutro computador.</p></div></div>
+<div class="slide">
+<div class="slide-track" id="track-funcs" data-atual="0">
+<div class="slide-item"><span class="num">01</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Momentos de avaliação</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">Cada teste, trabalho ou oral é um "momento" dentro do período. Num teste, escreve a pontuação de cada pergunta (por exemplo, 8/10); a PAUTA soma-as por domínio — Leitura, Escrita, Oralidade, Gramática, Educação Literária, Atitudes, ou os domínios que definir — e mostra logo a percentagem de cada um. No topo da lista, vê quantos dos alunos da turma já têm aquele momento corrigido e a média da turma até ao momento.</p></div></div>
+<div class="slide-item"><span class="num">02</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Domínios e pesos</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">Escreve o peso de cada domínio (por exemplo, Escrita 22,5%, Leitura 18%) uma vez, e a PAUTA aplica-o a todos os momentos do período para chegar à proposta final. Prefere não escrever nada? Importa a grelha de critérios da escola em Excel, Word ou PDF: a PAUTA lê os domínios e as percentagens sozinha. Se faltar a nota de um aluno num domínio, a célula fica assinalada e a proposta é recalculada só com os domínios que já tem.</p></div></div>
+<div class="slide-item"><span class="num">03</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">3.º ciclo, secundário e profissional</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">Escolhe o nível de ensino ao criar a turma. No 3.º ciclo, cada domínio é cotado de 0 a 100 e a proposta final sai em nível, de 1 a 5; no secundário, de 0 a 20; no ensino profissional, por módulo ou UFCD. Pode organizar o ano em períodos ou em semestres, e ligar a avaliação contínua se a sua escola a seguir.</p></div></div>
+<div class="slide-item"><span class="num">04</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Escrita com critérios de exame</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">Ao corrigir uma composição, escolhe o modelo — Exame Nacional 639 ou Prova Final 91 — e a PAUTA aplica os descontos previstos por conta própria: por palavras a mais ou a menos do que o pedido, e por erro de ortografia a partir do limite de cada modelo. Não há descontos para calcular à parte numa folha.</p></div></div>
+<div class="slide-item"><span class="num">05</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">A decisão é sua</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">A proposta da PAUTA aparece sempre ao lado de três campos que só o professor preenche: a autoavaliação que o aluno entregou, as suas observações, e a classificação final. Esta pode repetir a proposta ou afastar-se dela — por exemplo, para pesar a evolução do aluno no período — e fica registada como sua, não como cálculo automático.</p></div></div>
+<div class="slide-item"><span class="num">06</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Imprimir e Excel</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">A pauta do período sai em A4, com os nomes por ordem de número, a nota de cada domínio e a classificação final, pronta para levar ao conselho de turma — ou em Excel, para quem preferir conferir aí. Um teste já criado copia-se para outra turma com um clique, com as mesmas perguntas e domínios, sem recomeçar do zero.</p></div></div>
+<div class="slide-item"><span class="num">07</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Notas prontas a passar</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">O Inovar não aceita importar ficheiros, por isso as notas continuam a lançar-se à mão, uma a uma. A PAUTA mostra a lista pela mesma ordem de número de aluno do Inovar, com uma marca de "já passei" em cada linha, para saber exatamente onde ficou se for interrompido a meio.</p></div></div>
+<div class="slide-item"><span class="num">08</span><div><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">Sem Internet, sem instalar</h3><p style="margin: 0; color: #2F6F5E; font-size: 16px">A PAUTA corre no navegador a partir de uma pen ou do computador, sem ligação à Internet e sem processo de instalação. Os dados de cada turma ficam guardados ali, protegidos por uma palavra-passe escolhida por si; uma cópia de segurança pode ser levada para continuar noutro computador.</p></div></div>
+</div>
+<div class="slide-nav">
+<button type="button" class="slide-arrow" onclick="slideMover('funcs',-1)" aria-label="Anterior">←</button>
+<div class="slide-nums" id="dots-funcs">
+<button type="button" class="ativo" onclick="slideIr('funcs',0)">01</button>
+<button type="button" onclick="slideIr('funcs',1)">02</button>
+<button type="button" onclick="slideIr('funcs',2)">03</button>
+<button type="button" onclick="slideIr('funcs',3)">04</button>
+<button type="button" onclick="slideIr('funcs',4)">05</button>
+<button type="button" onclick="slideIr('funcs',5)">06</button>
+<button type="button" onclick="slideIr('funcs',6)">07</button>
+<button type="button" onclick="slideIr('funcs',7)">08</button>
+</div>
+<button type="button" class="slide-arrow" onclick="slideMover('funcs',1)" aria-label="Seguinte">→</button>
+</div>
 </div>
 </div>
 </section>
@@ -421,6 +459,24 @@ function mostrarAba(id, btn){
   document.querySelectorAll('#aba-' + id + ' .rv, #aba-' + id + ' .grow').forEach(function(e){e.classList.add('vis');});
   var nav = btn.closest('nav');
   if(nav){ var y = nav.getBoundingClientRect().top + window.scrollY - 1; if(window.scrollY > y) window.scrollTo({top:y}); }
+}
+</script>
+
+<script>
+function slideAtualizar(id, indice){
+  var track = document.getElementById('track-' + id);
+  var total = track.children.length;
+  indice = (indice + total) % total;
+  track.dataset.atual = indice;
+  track.style.transform = 'translateX(-' + (indice * 100) + '%)';
+  var nav = document.getElementById('dots-' + id);
+  if(nav){ Array.prototype.forEach.call(nav.children, function(b, i){ b.classList.toggle('ativo', i === indice); }); }
+}
+function slideIr(id, indice){ slideAtualizar(id, indice); }
+function slideMover(id, delta){
+  var track = document.getElementById('track-' + id);
+  var atual = parseInt(track.dataset.atual || '0', 10);
+  slideAtualizar(id, atual + delta);
 }
 </script>
 
