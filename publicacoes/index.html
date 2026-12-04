@@ -347,6 +347,32 @@ const BRANDS = {
       {id:'terracota',nome:'Laranja-escuro', bg:'#C9621A', ink:'#FFFFFF', muted:'rgba(255,255,255,.92)', accent:'#0F3D27', circle:'#1F7A4D', pillInk:'#FFFFFF', btnBg:'#FFFFFF', btnInk:'#C9621A', lines:'rgba(255,255,255,.2)', dot:'#0F3D27'}
     ],
     templates:[
+      {id:'humor', nome:'Época de avaliações (humor)',
+        kicker:'Vida de professor',
+        titulo:{label:'A situação', ex:'Domingo, 23h. Faltam três turmas para corrigir.'},
+        texto:{label:'O remate', ex:'Ainda bem que as contas já não são comigo.'},
+        assin:{label:'Botão (opcional)', ex:''}},
+      {id:'promo4', nome:'Antes/depois (com foto)',
+        foto:'../divulgacao-pauta/imagens/stock/professora_adormecida.jpg',
+        kicker:'😱 Antes / depois',
+        titulo:{label:'Antes', ex:'Pilhas de testes, café frio, calculadora, uma noite inteira para fechar a pauta.'},
+        texto:{label:'Depois', ex:'Lança as notas, a aplicação faz as contas, e o serão é seu outra vez. Qual destes dois já foi o seu fim de semana?'},
+        assin:{label:'Botão (opcional)', ex:'Experimente a PAUTA'}},
+      {id:'testemunho', nome:'Fui eu que a fiz',
+        kicker:'Já experimentei',
+        titulo:{label:'Frase de abertura', ex:'Uso a PAUTA nas minhas 4 turmas, todos os períodos.'},
+        texto:{label:'Texto', ex:'Fui eu que a criei e sou a primeira a confiar nela. Poupa-me horas de contas e de acertos — e funciona mesmo.'},
+        assin:{label:'Assinatura', ex:'Antónia Mancha, professora de Português'}},
+      {id:'dica', nome:'Dica / funcionalidade',
+        kicker:'Sabia que…',
+        titulo:{label:'Título', ex:'A PAUTA faz as médias por período sozinha.'},
+        texto:{label:'Texto', ex:'Lance as classificações e a PAUTA faz as contas. Os gráficos aparecem logo.'},
+        assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
+      {id:'promo', nome:'Peça a sua licença',
+        kicker:'Fim de período',
+        titulo:{label:'Título', ex:'Fim de período sem dores de cabeça'},
+        texto:{label:'Texto', ex:'Médias por período, gráficos e grelhas impressas, tudo no mesmo sítio. Licença pessoal, pagamento único.'},
+        assin:{label:'Botão (opcional)', ex:'Peça a sua licença'}},
       {id:'experimente', nome:'Experimente grátis',
         kicker:'Experimente já',
         titulo:{label:'Título', ex:'Avalie uma turma inteira sem pagar nada'},
@@ -361,45 +387,14 @@ const BRANDS = {
         kicker:'Novidade',
         titulo:{label:'Título', ex:'A PAUTA já está na Microsoft Store'},
         texto:{label:'Texto', ex:'Experimente gratuitamente com uma turma fictícia. Para usar com turmas reais, é só adquirir a licença pessoal.'},
-        assin:{label:'Botão (opcional)', ex:'Procure «PAUTA» na Store'}},
-      {id:'testemunho', nome:'Fui eu que a fiz',
-        kicker:'Já experimentei',
-        titulo:{label:'Frase de abertura', ex:'Uso a PAUTA nas minhas 4 turmas, todos os períodos.'},
-        texto:{label:'Texto', ex:'Fui eu que a criei e sou a primeira a confiar nela. Poupa-me horas de contas e de acertos — e funciona mesmo.'},
-        assin:{label:'Assinatura', ex:'Antónia Mancha, professora de Português'}},
-      {id:'calculadora', nome:'Paz com a calculadora',
-        kicker:'Confissão de professora',
-        titulo:{label:'Título', ex:'Já não discuto com a calculadora'},
-        texto:{label:'Texto', ex:'Entre mim e as médias havia sempre uma guerra. A PAUTA pôs-nos a paz. Uso-a eu própria, todos os períodos — e funciona mesmo.'},
-        assin:{label:'Botão (opcional)', ex:'Experimente também'}},
-      {id:'tempo', nome:'Quanto tempo gasta?',
-        kicker:'Pergunte-se',
-        titulo:{label:'Título', ex:'Quanto tempo gasta a fazer médias à mão?'},
-        texto:{label:'Texto', ex:'Eu gastava uma tarde inteira. Agora a PAUTA faz isso em segundos — e sou eu que a uso, todos os dias.'},
-        assin:{label:'Botão (opcional)', ex:'Experimente já'}},
-      {id:'promo4', nome:'Antes/depois',
-        foto:'../divulgacao-pauta/imagens/stock/professora_adormecida.jpg',
-        kicker:'😱 Antes / depois',
-        titulo:{label:'Antes', ex:'Pilhas de testes, café frio, calculadora, uma noite inteira para fechar a pauta.'},
-        texto:{label:'Depois', ex:'Lança as notas, a aplicação faz as contas, e o serão é seu outra vez. Qual destes dois já foi o seu fim de semana?'},
-        assin:{label:'Botão (opcional)', ex:'Experimente a PAUTA'}},
-      {id:'domingo', nome:'Salvou-me o domingo',
-        kicker:'Vida de professor',
-        titulo:{label:'A situação', ex:'Domingo à noite, mala cheia de testes por corrigir.'},
-        texto:{label:'O remate', ex:'A PAUTA salvou-me mais domingos do que consigo contar. E isto não é publicidade: é a minha vida real de professora.'},
-        assin:{label:'Botão (opcional)', ex:'Salve o seu também'}},
-      {id:'humor', nome:'Vida de professor',
-        kicker:'Vida de professor',
-        titulo:{label:'A situação', ex:'Domingo, 23h. Faltam três turmas para corrigir.'},
-        texto:{label:'O remate', ex:'Ainda bem que as contas já não são comigo.'},
-        assin:{label:'Botão (opcional)', ex:''}}
+        assin:{label:'Botão (opcional)', ex:'Procure «PAUTA» na Store'}}
     ]
   }
 };
 
 /* ===================== Estado guardado ===================== */
 const KEY = 'publicacoes-insta-v1';
-let st = {brand:'margem', tpl:{margem:'ouvido', pauta:'experimente'}, fmt:'retrato', destino:'instagram', capPlat:'instagram',
+let st = {brand:'pauta', tpl:{margem:'ouvido', pauta:'humor'}, fmt:'retrato', destino:'instagram', capPlat:'instagram',
           variant:{margem:'papel', pauta:'verde'}, scale:100, hold:3, vdur:15, data:{}, logo:{}, caps:{}};
 try{ const s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s) st = Object.assign(st, s); }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
@@ -761,14 +756,12 @@ function legendaIG(){
     switch(t.id){
       case 'experimente': return `✨ ${L(d.titulo)}\n\n${L(d.texto)}\n\nExperimente agora mesmo, sem instalar nada: link na bio, ou aceda diretamente a lamancha-dev.github.io/pauta/?demo=1\n\n${tags} #experimentegratis`;
       case 'tutoriais': return `🎥 ${L(d.titulo)}\n\n${L(d.texto)}\n\nVeja em lamancha-dev.github.io, na secção «Veja-me a usar a PAUTA, passo a passo» (link na bio).\n\n${tags} #tutorial #passoapasso`;
-      case 'humor': return `${L(d.titulo)}\n\n${L(d.texto)} 😅\n\nQuem nunca? Marque um colega que precisa da PAUTA.\n\n${fim}\n\n${tags} #vidadeprofessor`;
-      case 'promo': return `${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags}`;
+      case 'humor': return `${L(d.titulo)}\n\n${L(d.texto)} 😅\n\nQuem nunca? Marque um colega que precisa da PAUTA — ainda vai a tempo de fechar esta pauta sem sufoco.\n\n${fim}\n\n${tags} #vidadeprofessor #epocadeavaliacoes`;
+      case 'promo4': return `😱 ${L(d.titulo)}\n\n${L(d.texto)}\n\nÉ só escolher: continuar assim, ou experimentar a PAUTA já hoje.\n\n${fim}\n\n${tags} #vidadeprofessor #epocadeavaliacoes`;
+      case 'dica': return `💡 ${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #dica`;
+      case 'promo': return `${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #epocadeavaliacoes`;
       case 'store': return `🎉 ${L(d.titulo)}\n\n${L(d.texto)}\n\nProcure «PAUTA» na Microsoft Store ou aceda a apps.microsoft.com/detail/9NWXQXFPZ3T6\n\nQuer a licença? Escreva para pautavaliacao@gmail.com.\n\n${tags} #microsoftstore`;
       case 'testemunho': return `${L(d.titulo)} 🙋‍♀️\n\n${L(d.texto)}\n\nNão é só mais uma app: é a ferramenta que eu própria uso todas as semanas.\n\n${fim}\n\n${tags} #funcionamesmo`;
-      case 'calculadora': return `${L(d.titulo)} 😅\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #funcionamesmo #vidadeprofessor`;
-      case 'desafio': return `${L(d.titulo)} 😏\n\n${L(d.texto)}\n\nAceita a aposta? Experimente e diga-me se tenho razão.\n\n${fim}\n\n${tags} #funcionamesmo #desafio`;
-      case 'domingo': return `${L(d.titulo)} 🌙\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #funcionamesmo #vidadeprofessor`;
-      case 'tempo': return `${L(d.titulo)} ⏱️\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #funcionamesmo`;
       default: return `${L(d.kicker)} ${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags}`;
     }
   }
@@ -1148,10 +1141,6 @@ const SUG = {
     {titulo:'Feita por uma professora.', texto:'Pensada por quem dá aulas há 28 anos e conhece o fim de período por dentro.', assin:'Conheça a PAUTA'},
     {titulo:'Fim de período sem dores de cabeça.', texto:'Médias por período, gráficos e grelhas impressas, tudo no mesmo sítio.', assin:'Peça a sua licença'}
   ],
-  'pauta/novidade':[
-    {titulo:'Nova versão da PAUTA', texto:'Agora pode importar a grelha de critérios da sua escola.', assin:'Atualize já'},
-    {titulo:'Agora também para o 2.º ciclo', texto:'A PAUTA cresceu: do 2.º ciclo ao secundário, incluindo CEF e cursos profissionais.', assin:'Saiba mais'}
-  ],
   'pauta/store':[
     {titulo:'A PAUTA já está na Microsoft Store', texto:'Pode procurá-la e confirmar que é mesmo real, antes de comprar. Experimente grátis com uma turma fictícia.', assin:'Procure «PAUTA» na Store'},
     {titulo:'Não é preciso confiar só na minha palavra', texto:'A PAUTA está aprovada e publicada na Microsoft Store, como qualquer outra aplicação a sério.', assin:'Veja na Store'},
@@ -1181,7 +1170,9 @@ SUG['pauta/humor'].push(
 SUG['pauta/dica'].push(
   {titulo:'Menos contas, mais vida.', texto:'Lance as classificações uma vez. A PAUTA faz o resto: médias, gráficos e sínteses.', assin:'Saiba mais'},
   {titulo:'A calculadora pode reformar-se.', texto:'As médias por período ficam feitas à medida que lança as notas.', assin:'Saiba mais'},
-  {titulo:'Qualquer disciplina, qualquer escola.', texto:'Importe os critérios e as ponderações da sua escola e a PAUTA segue-os à risca.', assin:'Saiba mais'}
+  {titulo:'Qualquer disciplina, qualquer escola.', texto:'Importe os critérios e as ponderações da sua escola e a PAUTA segue-os à risca.', assin:'Saiba mais'},
+  {titulo:'Nova versão da PAUTA', texto:'Agora pode importar a grelha de critérios da sua escola.', assin:'Atualize já'},
+  {titulo:'Agora também para o 2.º ciclo', texto:'A PAUTA cresceu: do 2.º ciclo ao secundário, incluindo CEF e cursos profissionais.', assin:'Saiba mais'}
 );
 SUG['pauta/promo'].push(
   {titulo:'O melhor colega de fim de período.', texto:'Não se queixa, não se engana nas contas e não bebe o seu café.', assin:'Peça a sua licença'},
