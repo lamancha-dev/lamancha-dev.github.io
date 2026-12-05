@@ -25,6 +25,11 @@
   header h1{font-family:"Playfair Display",serif;font-size:26px;margin:0;font-weight:700}
   header p{margin:4px 0 0;color:var(--muted);font-size:14px}
   .wrap{max-width:560px;margin:0 auto}
+  .plano{margin:12px 18px 0;border:2px solid #1F7A4D;border-radius:16px;background:#EAF4EE;padding:16px 18px}
+  .plano h2{margin:0 0 4px;font-size:16px;font-family:"Playfair Display",serif}
+  .plano p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .plano .btn{width:100%}
+  .plano.off{background:var(--card);border-color:var(--line)}
   .brand{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px}
   .brand button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 8px;
        font-size:17px;font-weight:600;color:var(--ink);cursor:pointer}
@@ -94,6 +99,12 @@
     <p>Crie imagens e vídeos para o Instagram d'a margem e da PAUTA.</p>
     <button class="btn pri hidden" id="btnInstall" style="margin-top:12px;width:100%">📲 Instalar no telemóvel</button>
   </header>
+
+  <div class="plano" id="planoBox">
+    <h2 id="planoTitulo">Plano da semana</h2>
+    <p id="planoTexto"></p>
+    <button class="btn pri" id="btnPlanoHoje">Ver a publicação de hoje</button>
+  </div>
 
   <div class="brand" id="modeBox">
     <button data-mode="editor" class="on">Criar publicação</button>
@@ -1288,9 +1299,65 @@ $('btnSug').onclick=()=>{
   toast(`Sugestão ${i+1} de ${lista.length}. Toque outra vez para ver outra.`);
 };
 
+/* ===================== Plano da semana (PAUTA, 3x por semana) ===================== */
+// Segunda, quarta e sexta: cada publicação, uma vez, repetindo ao fim do ciclo.
+const PLANO_PAUTA = ['promo','humor','dica','experimente','humor','testemunho','promo','tutoriais','humor','store','dica','humor'];
+const NOMES_DIA = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+function proximoDiaPublicarNome(dow){
+  for(let i=1;i<=7;i++){ const d=(dow+i)%7; if(d===1||d===3||d===5) return NOMES_DIA[d]; }
+  return 'segunda-feira';
+}
+function planoDeHoje(){
+  const hoje = new Date();
+  const dow = hoje.getDay(); // 0 domingo ... 6 sábado
+  const diasAlvo = {1:0, 3:1, 5:2}; // segunda, quarta, sexta
+  if(!(dow in diasAlvo)) return {publicarHoje:false, proximo: proximoDiaPublicarNome(dow)};
+  const EPOCA = new Date(2026,11,7); // segunda-feira de referência
+  const diaAtual = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const dias = Math.round((diaAtual - EPOCA) / 86400000);
+  const semanas = Math.floor(dias/7);
+  const n = PLANO_PAUTA.length;
+  const idx = (((semanas*3 + diasAlvo[dow]) % n) + n) % n;
+  return {publicarHoje:true, tpl: PLANO_PAUTA[idx], posicao: idx};
+}
+function atualizarPlano(){
+  const info = planoDeHoje();
+  const diaNome = NOMES_DIA[new Date().getDay()];
+  if(!info.publicarHoje){
+    $('planoBox').classList.add('off');
+    $('planoTitulo').textContent = `Hoje (${diaNome}) não é dia de publicar`;
+    $('planoTexto').textContent = `A próxima publicação da PAUTA é ${info.proximo}.`;
+    $('btnPlanoHoje').textContent = 'Ver na mesma uma sugestão';
+  } else {
+    $('planoBox').classList.remove('off');
+    const nomeTpl = (BRANDS.pauta.templates.find(t=>t.id===info.tpl)||{}).nome || info.tpl;
+    $('planoTitulo').textContent = `Hoje (${diaNome}): publicação da PAUTA`;
+    $('planoTexto').textContent = `Modelo sugerido: ${nomeTpl}. Toque no botão para a app preparar o texto e a imagem.`;
+    $('btnPlanoHoje').textContent = 'Ver a publicação de hoje';
+  }
+}
+$('btnPlanoHoje').onclick=()=>{
+  const info = planoDeHoje();
+  const alvo = info.tpl || PLANO_PAUTA[0];
+  st.brand='pauta'; st.tpl.pauta=alvo; save(); buildAll();
+  const lista = SUG[dkey()];
+  if(lista){
+    st.sugIdx = st.sugIdx || {};
+    st.sugIdx[dkey()] = info.posicao!==undefined ? (info.posicao % lista.length) : 0;
+    const s = lista[st.sugIdx[dkey()]], d = data();
+    ['titulo','texto','assin'].forEach(k=>{ if(s[k]!==undefined) d[k]=s[k]; });
+    d.kicker = s.kicker || tpl().kicker;
+    delete st.caps[dkey()]; save(); buildAll();
+  }
+  atualizarSugestao();
+  window.scrollTo({top:0, behavior:'smooth'});
+  toast(info.publicarHoje ? 'Publicação de hoje pronta — reveja e descarregue.' : `Sugestão para adiantar — a próxima publicação é ${info.proximo}.`);
+};
+
 /* ===================== Arranque ===================== */
 buildAll();
 atualizarSugestao();
+atualizarPlano();
 const fontes=['italic 400 50px "Playfair Display"','700 50px "Playfair Display"','italic 500 50px "Cormorant Garamond"','400 50px "Cormorant Garamond"','500 20px Inter','600 20px Inter','400 20px Inter','800 50px Montserrat','700 20px Montserrat','500 20px Montserrat','600 20px Montserrat'];
 if(document.fonts){
   Promise.all(fontes.map(f=>document.fonts.load(f).catch(()=>{}))).then(render);
